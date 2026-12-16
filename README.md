@@ -31,7 +31,7 @@ Set OPENROUTER_API_KEY in .env.
     source .venv/bin/activate
     python src/main.py
 
-Inside the CLI, run /webui and open http://127.0.0.1:8787.
+Inside the CLI, run /webui and open http://127.0.0.1:8787 on the same device. The local web UI is not an authenticated network service; do not expose it through a proxy, tunnel, or port forward.
 
 ## Commands
 - /money — research and package one monetizable software opportunity
@@ -45,10 +45,16 @@ Inside the CLI, run /webui and open http://127.0.0.1:8787.
 - /webui — launch the mobile web interface
 - /help — show commands
 
+## Offline web tests
+
+    python -m unittest discover -s tests -v
+
+The tests use a fake chat handler, not model providers or saved conversations.
+
 ## Architecture
 Akash AI -> OpenRouter -> memory -> live web/news -> Money Factory -> tool agent -> safe shell -> background worker -> Android web UI
 
-The product is local-first: conversation memory stays in memory.db on the device unless you explicitly add external integrations.
+Conversation history is stored in local `memory.db`, but model requests may include your prompt and recent conversation context and are sent to the configured model provider. Web search queries go to external search services. If you enable Telegram, messages sent through it are handled by Telegram. Avoid entering credentials or sensitive personal information.
 
 ## CompanyOS + private Telegram
 
